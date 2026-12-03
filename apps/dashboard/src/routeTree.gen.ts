@@ -9,35 +9,51 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuthRouteRouteImport } from './routes/auth/route'
-import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)/route'
+import { Route as AuthRouteRouteImport } from './routes/auth/route'
+import { Route as authenticatedLogsRouteRouteImport } from './routes/(authenticated)/logs/route'
+import { Route as authenticatedProjectsRouteRouteImport } from './routes/(authenticated)/projects/route'
+import { Route as authenticatedUsersRouteRouteImport } from './routes/(authenticated)/users/route'
 import { Route as AuthIndexRouteImport } from './routes/auth/index'
 import { Route as AuthSigninRouteImport } from './routes/auth/signin'
-import { Route as authenticatedUsersRouteRouteImport } from './routes/(authenticated)/users/route'
-import { Route as authenticatedProjectsRouteRouteImport } from './routes/(authenticated)/projects/route'
-import { Route as authenticatedLogsRouteRouteImport } from './routes/(authenticated)/logs/route'
-import { Route as InviteTokenIndexRouteImport } from './routes/invite/$token/index'
-import { Route as AuthResetPasswordIndexRouteImport } from './routes/auth/reset-password/index'
-import { Route as authenticatedUsersIndexRouteImport } from './routes/(authenticated)/users/index'
-import { Route as authenticatedProjectsIndexRouteImport } from './routes/(authenticated)/projects/index'
 import { Route as authenticatedLogsIndexRouteImport } from './routes/(authenticated)/logs/index'
+import { Route as authenticatedProjectsIndexRouteImport } from './routes/(authenticated)/projects/index'
+import { Route as authenticatedUsersIndexRouteImport } from './routes/(authenticated)/users/index'
+import { Route as AuthResetPasswordIndexRouteImport } from './routes/auth/reset-password/index'
 import { Route as AuthResetPasswordTokenRouteImport } from './routes/auth/reset-password/$token'
+import { Route as InviteTokenIndexRouteImport } from './routes/invite/$token/index'
 import { Route as authenticatedProjectsProjectIdIndexRouteImport } from './routes/(authenticated)/projects/$projectId/index'
 
-const AuthRouteRoute = AuthRouteRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const authenticatedRouteRoute = authenticatedRouteRouteImport.update({
   id: '/(authenticated)',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRouteRoute = AuthRouteRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
+} as any)
+const authenticatedLogsRouteRoute = authenticatedLogsRouteRouteImport.update({
+  id: '/logs',
+  path: '/logs',
+  getParentRoute: () => authenticatedRouteRoute,
+} as any)
+const authenticatedProjectsRouteRoute =
+  authenticatedProjectsRouteRouteImport.update({
+    id: '/projects',
+    path: '/projects',
+    getParentRoute: () => authenticatedRouteRoute,
+  } as any)
+const authenticatedUsersRouteRoute = authenticatedUsersRouteRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => authenticatedRouteRoute,
 } as any)
 const AuthIndexRoute = AuthIndexRouteImport.update({
   id: '/',
@@ -49,36 +65,10 @@ const AuthSigninRoute = AuthSigninRouteImport.update({
   path: '/signin',
   getParentRoute: () => AuthRouteRoute,
 } as any)
-const authenticatedUsersRouteRoute = authenticatedUsersRouteRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => authenticatedRouteRoute,
-} as any)
-const authenticatedProjectsRouteRoute =
-  authenticatedProjectsRouteRouteImport.update({
-    id: '/projects',
-    path: '/projects',
-    getParentRoute: () => authenticatedRouteRoute,
-  } as any)
-const authenticatedLogsRouteRoute = authenticatedLogsRouteRouteImport.update({
-  id: '/logs',
-  path: '/logs',
-  getParentRoute: () => authenticatedRouteRoute,
-} as any)
-const InviteTokenIndexRoute = InviteTokenIndexRouteImport.update({
-  id: '/invite/$token/',
-  path: '/invite/$token/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthResetPasswordIndexRoute = AuthResetPasswordIndexRouteImport.update({
-  id: '/reset-password/',
-  path: '/reset-password/',
-  getParentRoute: () => AuthRouteRoute,
-} as any)
-const authenticatedUsersIndexRoute = authenticatedUsersIndexRouteImport.update({
+const authenticatedLogsIndexRoute = authenticatedLogsIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => authenticatedUsersRouteRoute,
+  getParentRoute: () => authenticatedLogsRouteRoute,
 } as any)
 const authenticatedProjectsIndexRoute =
   authenticatedProjectsIndexRouteImport.update({
@@ -86,15 +76,25 @@ const authenticatedProjectsIndexRoute =
     path: '/',
     getParentRoute: () => authenticatedProjectsRouteRoute,
   } as any)
-const authenticatedLogsIndexRoute = authenticatedLogsIndexRouteImport.update({
+const authenticatedUsersIndexRoute = authenticatedUsersIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => authenticatedLogsRouteRoute,
+  getParentRoute: () => authenticatedUsersRouteRoute,
+} as any)
+const AuthResetPasswordIndexRoute = AuthResetPasswordIndexRouteImport.update({
+  id: '/reset-password/',
+  path: '/reset-password/',
+  getParentRoute: () => AuthRouteRoute,
 } as any)
 const AuthResetPasswordTokenRoute = AuthResetPasswordTokenRouteImport.update({
   id: '/reset-password/$token',
   path: '/reset-password/$token',
   getParentRoute: () => AuthRouteRoute,
+} as any)
+const InviteTokenIndexRoute = InviteTokenIndexRouteImport.update({
+  id: '/invite/$token/',
+  path: '/invite/$token/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const authenticatedProjectsProjectIdIndexRoute =
   authenticatedProjectsProjectIdIndexRouteImport.update({
@@ -206,6 +206,20 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(authenticated)': {
+      id: '/(authenticated)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof authenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -213,19 +227,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(authenticated)': {
-      id: '/(authenticated)'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof authenticatedRouteRouteImport
-      parentRoute: typeof rootRouteImport
+    '/(authenticated)/logs': {
+      id: '/(authenticated)/logs'
+      path: '/logs'
+      fullPath: '/logs'
+      preLoaderRoute: typeof authenticatedLogsRouteRouteImport
+      parentRoute: typeof authenticatedRouteRoute
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/(authenticated)/projects': {
+      id: '/(authenticated)/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof authenticatedProjectsRouteRouteImport
+      parentRoute: typeof authenticatedRouteRoute
+    }
+    '/(authenticated)/users': {
+      id: '/(authenticated)/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof authenticatedUsersRouteRouteImport
+      parentRoute: typeof authenticatedRouteRoute
     }
     '/auth/': {
       id: '/auth/'
@@ -241,47 +262,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSigninRouteImport
       parentRoute: typeof AuthRouteRoute
     }
-    '/(authenticated)/users': {
-      id: '/(authenticated)/users'
-      path: '/users'
-      fullPath: '/users'
-      preLoaderRoute: typeof authenticatedUsersRouteRouteImport
-      parentRoute: typeof authenticatedRouteRoute
-    }
-    '/(authenticated)/projects': {
-      id: '/(authenticated)/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof authenticatedProjectsRouteRouteImport
-      parentRoute: typeof authenticatedRouteRoute
-    }
-    '/(authenticated)/logs': {
-      id: '/(authenticated)/logs'
-      path: '/logs'
-      fullPath: '/logs'
-      preLoaderRoute: typeof authenticatedLogsRouteRouteImport
-      parentRoute: typeof authenticatedRouteRoute
-    }
-    '/invite/$token/': {
-      id: '/invite/$token/'
-      path: '/invite/$token'
-      fullPath: '/invite/$token/'
-      preLoaderRoute: typeof InviteTokenIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/reset-password/': {
-      id: '/auth/reset-password/'
-      path: '/reset-password'
-      fullPath: '/auth/reset-password/'
-      preLoaderRoute: typeof AuthResetPasswordIndexRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
-    '/(authenticated)/users/': {
-      id: '/(authenticated)/users/'
+    '/(authenticated)/logs/': {
+      id: '/(authenticated)/logs/'
       path: '/'
-      fullPath: '/users/'
-      preLoaderRoute: typeof authenticatedUsersIndexRouteImport
-      parentRoute: typeof authenticatedUsersRouteRoute
+      fullPath: '/logs/'
+      preLoaderRoute: typeof authenticatedLogsIndexRouteImport
+      parentRoute: typeof authenticatedLogsRouteRoute
     }
     '/(authenticated)/projects/': {
       id: '/(authenticated)/projects/'
@@ -290,12 +276,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenticatedProjectsIndexRouteImport
       parentRoute: typeof authenticatedProjectsRouteRoute
     }
-    '/(authenticated)/logs/': {
-      id: '/(authenticated)/logs/'
+    '/(authenticated)/users/': {
+      id: '/(authenticated)/users/'
       path: '/'
-      fullPath: '/logs/'
-      preLoaderRoute: typeof authenticatedLogsIndexRouteImport
-      parentRoute: typeof authenticatedLogsRouteRoute
+      fullPath: '/users/'
+      preLoaderRoute: typeof authenticatedUsersIndexRouteImport
+      parentRoute: typeof authenticatedUsersRouteRoute
+    }
+    '/auth/reset-password/': {
+      id: '/auth/reset-password/'
+      path: '/reset-password'
+      fullPath: '/auth/reset-password/'
+      preLoaderRoute: typeof AuthResetPasswordIndexRouteImport
+      parentRoute: typeof AuthRouteRoute
     }
     '/auth/reset-password/$token': {
       id: '/auth/reset-password/$token'
@@ -303,6 +296,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth/reset-password/$token'
       preLoaderRoute: typeof AuthResetPasswordTokenRouteImport
       parentRoute: typeof AuthRouteRoute
+    }
+    '/invite/$token/': {
+      id: '/invite/$token/'
+      path: '/invite/$token'
+      fullPath: '/invite/$token/'
+      preLoaderRoute: typeof InviteTokenIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/(authenticated)/projects/$projectId/': {
       id: '/(authenticated)/projects/$projectId/'
